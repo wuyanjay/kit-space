@@ -1,0 +1,454 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #121414;
+  --color-surface: #121414;
+  --color-surface-dim: #121414;
+  --color-surface-bright: #37393a;
+  --color-surface-container-lowest: #0c0f0f;
+  --color-surface-container-low: #1a1c1c;
+  --color-surface-container: #1e2020;
+  --color-surface-container-high: #282a2b;
+  --color-surface-container-highest: #333535;
+  --color-on-background: #e2e2e2;
+  --color-on-surface: #e2e2e2;
+  --color-on-surface-variant: #c4c7c8;
+  --color-primary: #ffffff;
+  --color-on-primary: #2f3131;
+  --color-outline: #8e9192;
+  --color-outline-variant: #444748;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --font-headline: "Bricolage Grotesque", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Bricolage Grotesque", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Noto Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-editor: "Times New Roman", "Noto Sans SC", sans-serif;
+}
+
+:root {
+  color: var(--color-on-background);
+  background: var(--color-background);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  color-scheme: dark;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--color-background);
+  scrollbar-width: none;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: normal;
+  font-feature-settings: "liga";
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+}
+
+.font-headline,
+.font-display,
+.brand-mark {
+  font-family: var(--font-headline);
+  font-optical-sizing: none;
+  font-variation-settings:
+    "opsz" 96,
+    "wdth" 100;
+}
+
+/* 编辑与阅读模式正文区域使用衬线英文字体；UI 标题、徽章标签、代码、公式源码及图标保留专用字体。 */
+.editor-mode .wuyan-rich-content,
+.editor-mode .wuyan-rich-content h1,
+.editor-mode .wuyan-rich-content h2,
+.editor-mode .wuyan-rich-content h3,
+.preview-mode .wuyan-rich-content,
+.preview-mode .wuyan-rich-content h1,
+.preview-mode .wuyan-rich-content h2,
+.preview-mode .wuyan-rich-content h3 {
+  font-family: var(--font-editor);
+}
+
+.editor-mode .font-headline,
+.preview-mode .font-headline,
+.editor-mode .font-display,
+.preview-mode .font-display {
+  font-family: var(--font-headline);
+  font-optical-sizing: none;
+  font-variation-settings:
+    "opsz" 96,
+    "wdth" 100;
+}
+
+.editor-mode .material-symbols-outlined,
+.preview-mode .material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+}
+
+.editor-mode .wuyan-rich-content code,
+.editor-mode .wuyan-rich-content pre,
+.editor-mode .wuyan-rich-content pre *,
+.preview-mode .wuyan-rich-content code,
+.preview-mode .wuyan-rich-content pre,
+.preview-mode .wuyan-rich-content pre *,
+.editor-mode #math-latex {
+  font-family: var(--font-mono);
+}
+
+/* 编辑器与阅读预览共用的正文排版。交互态样式仍由各自组件维护。 */
+.wuyan-rich-content {
+  color: var(--color-on-background);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+
+.wuyan-rich-content > * + * {
+  margin-top: 1.25rem;
+}
+
+.wuyan-rich-content > p:empty {
+  min-height: 1.8em;
+}
+
+.wuyan-rich-content > .image-node,
+.wuyan-rich-content > img,
+.wuyan-rich-content > figure[data-rendered-image] {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.wuyan-rich-content h1,
+.wuyan-rich-content h2,
+.wuyan-rich-content h3 {
+  margin-top: 2rem;
+  color: var(--color-primary);
+  font-family: var(--font-headline);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.wuyan-rich-content h1 {
+  font-size: 2.25rem;
+}
+
+.wuyan-rich-content h2 {
+  font-size: 1.875rem;
+}
+
+.wuyan-rich-content h3 {
+  font-size: 1.5rem;
+}
+
+.wuyan-heading-fold-toggle {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.5rem;
+  border: 2px solid var(--color-primary);
+  background: var(--color-background);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  vertical-align: 0.2em;
+}
+
+.wuyan-heading-fold-toggle:hover {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.wuyan-heading-fold-toggle:focus-visible {
+  outline: 4px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.wuyan-heading-folded-content {
+  display: none;
+}
+
+.wuyan-rich-content ul,
+.wuyan-rich-content ol {
+  padding-left: 2rem;
+}
+
+.wuyan-rich-content ul {
+  list-style: square;
+}
+
+.wuyan-rich-content ol {
+  counter-reset: wuyan-ordered-list var(--wuyan-list-start, 0);
+  list-style: none;
+}
+
+.wuyan-rich-content ol > li {
+  position: relative;
+  counter-increment: wuyan-ordered-list;
+}
+
+.wuyan-rich-content ol > li::before {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  color: var(--color-primary);
+  content: counters(wuyan-ordered-list, '.') '.';
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.wuyan-rich-content ol ol > li::before {
+  content: counters(wuyan-ordered-list, '.');
+}
+
+.wuyan-rich-content ul ul {
+  list-style: circle;
+}
+
+.wuyan-rich-content ul ul ul {
+  list-style: disc;
+}
+
+.wuyan-rich-content blockquote {
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-surface-bright);
+  padding: 1rem 1.5rem;
+  color: var(--color-on-surface-variant);
+}
+
+.wuyan-rich-content em {
+  font-synthesis: style;
+  font-style: italic;
+}
+
+.wuyan-rich-content u {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25rem;
+}
+
+.wuyan-rich-content u [data-type="math-inline"],
+.wuyan-rich-content u .math-inline-node {
+  border-bottom: 2px solid currentColor;
+}
+
+.wuyan-rich-content s {
+  text-decoration-line: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.wuyan-rich-content a {
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.wuyan-rich-content code {
+  border: 0;
+  background: var(--color-surface-bright);
+  padding: 0.125rem 0.375rem;
+  color: var(--color-error);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.wuyan-rich-content pre {
+  overflow-x: auto;
+  margin: 0;
+  border: 2px solid var(--color-primary);
+  background: var(--color-surface-container-lowest);
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.wuyan-rich-content pre code {
+  border: 0;
+  padding: 0;
+  color: var(--color-on-background);
+  font-size: 0.875rem;
+  line-height: inherit;
+}
+
+.wuyan-rich-content pre .hljs-comment,
+.wuyan-rich-content pre .hljs-quote {
+  color: var(--color-outline);
+  font-style: italic;
+}
+
+.wuyan-rich-content pre .hljs-keyword,
+.wuyan-rich-content pre .hljs-tag,
+.wuyan-rich-content pre .hljs-name,
+.wuyan-rich-content pre .hljs-selector-tag,
+.wuyan-rich-content pre .hljs-selector-class,
+.wuyan-rich-content pre .hljs-selector-id,
+.wuyan-rich-content pre .hljs-built_in,
+.wuyan-rich-content pre .hljs-type {
+  color: #fbcfe8;
+}
+
+.wuyan-rich-content pre .hljs-string,
+.wuyan-rich-content pre .hljs-attr,
+.wuyan-rich-content pre .hljs-attribute,
+.wuyan-rich-content pre .hljs-template-variable {
+  color: #bbf7d0;
+}
+
+.wuyan-rich-content pre .hljs-number,
+.wuyan-rich-content pre .hljs-literal,
+.wuyan-rich-content pre .hljs-symbol {
+  color: #fef08a;
+}
+
+.wuyan-rich-content pre .hljs-title,
+.wuyan-rich-content pre .hljs-function,
+.wuyan-rich-content pre .hljs-section,
+.wuyan-rich-content pre .hljs-property,
+.wuyan-rich-content pre .hljs-variable {
+  color: #bfdbfe;
+}
+
+.wuyan-rich-content pre .wuyan-bracket--level-0 {
+  color: #fbcfe8;
+}
+
+.wuyan-rich-content pre .wuyan-bracket--level-1 {
+  color: #bbf7d0;
+}
+
+.wuyan-rich-content pre .wuyan-bracket--level-2 {
+  color: #fef08a;
+}
+
+.wuyan-rich-content pre .wuyan-bracket--level-3 {
+  color: #bfdbfe;
+}
+
+.wuyan-rich-content pre .wuyan-bracket--unmatched {
+  color: var(--color-error);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25rem;
+}
+
+.wuyan-rich-content img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid var(--color-primary);
+}
+
+.wuyan-rich-content table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.wuyan-rich-content td,
+.wuyan-rich-content th {
+  position: relative;
+  min-width: 80px;
+  border: 2px solid var(--color-primary);
+  padding: 0.75rem;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.wuyan-rich-content th {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-mono);
+  text-align: left;
+}
+
+.wuyan-rich-content td > p,
+.wuyan-rich-content th > p {
+  margin: 0;
+}
+
+.wuyan-rich-content th:not(:last-child)::after {
+  position: absolute;
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-background);
+  content: '';
+  pointer-events: none;
+}
+
+.wuyan-rich-content hr {
+  border: 0;
+  border-top: 4px solid var(--color-primary);
+}
+
+.wuyan-rich-content mark {
+  color: var(--color-surface-container-lowest);
+  padding: 0 0.125rem;
+}
+
+.wuyan-rich-content [data-type="math-block"],
+.wuyan-rich-content .math-block-node {
+  overflow-x: auto;
+  border: 2px solid var(--color-outline-variant);
+  padding: 1rem;
+  text-align: center;
+}
+
+#nprogress .bar {
+  height: 2px;
+  background: var(--color-primary);
+  box-shadow: none;
+}
+
+#nprogress .peg,
+#nprogress .spinner {
+  display: none;
+}
